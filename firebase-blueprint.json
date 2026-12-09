@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences for language, appearance, accessibility, and privacy retention.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["system", "light", "dark"] },
+        "textSize": { "type": "string", "enum": ["default", "large"] },
+        "highContrast": { "type": "boolean" },
+        "reduceMotion": { "type": "boolean" },
+        "retentionHours": { "type": "integer" },
+        "saveByDefault": { "type": "boolean" },
+        "onboardingSeen": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "preferredLanguage", "themeMode", "textSize", "highContrast", "reduceMotion", "retentionHours", "saveByDefault", "onboardingSeen", "createdAt", "updatedAt"]
+    },
+    "MentorDocument": {
+      "title": "MentorDocument",
+      "description": "Uploaded or sample document metadata owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "filename": { "type": "string" },
+        "fileType": { "type": "string", "enum": ["pdf", "image", "text", "sample"] },
+        "sizeBytes": { "type": "integer" },
+        "pageCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["uploading", "extracting", "ocr", "indexing", "ready", "failed", "cancelled"] },
+        "statusDetail": { "type": "string" },
+        "docTypeGuess": { "type": "string" },
+        "docTypeConfidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "issuer": { "type": "string" },
+        "summary": { "type": "string" },
+        "detectedLanguage": { "type": "string" },
+        "mode": { "type": "string", "enum": ["citizen", "study"] },
+        "saved": { "type": "boolean" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "filename", "fileType", "sizeBytes", "pageCount", "status", "detectedLanguage", "mode", "saved", "createdAt", "updatedAt"]
+    },
+    "DocumentPage": {
+      "title": "DocumentPage",
+      "description": "Extracted text and metadata for a single page of a document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "documentId": { "type": "string" },
+        "pageNumber": { "type": "integer" },
+        "extractedText": { "type": "string" },
+        "extractionMethod": { "type": "string", "enum": ["text", "ocr", "mixed"] },
+        "ocrConfidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "language": { "type": "string" },
+        "sectionTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "documentId", "pageNumber", "extractedText", "extractionMethod", "ocrConfidence", "language", "createdAt"]
+    },
+    "SavedOutput": {
+      "title": "SavedOutput",
+      "description": "User-saved explanation, Q&A answer, action card, or study notes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "documentId": { "type": "string" },
+        "outputType": { "type": "string" },
+        "title": { "type": "string" },
+        "bodyText": { "type": "string" },
+        "language": { "type": "string" },
+        "mode": { "type": "string", "enum": ["citizen", "study"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "outputType", "title", "bodyText", "language", "mode", "createdAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Recent activity item for Continue Where You Left Off and Library History.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "documentId": { "type": "string" },
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["citizen", "study"] },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "mode", "summary", "createdAt", "updatedAt"]
+    },
+    "MentorReminder": {
+      "title": "MentorReminder",
+      "description": "Opt-in deadline reminder created by the user from a Citizen Action Card.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "documentId": { "type": "string" },
+        "title": { "type": "string" },
+        "dueDateText": { "type": "string" },
+        "dueAtMillis": { "type": "integer" },
+        "sourcePage": { "type": "integer" },
+        "sourceQuote": { "type": "string" },
+        "done": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "dueDateText", "done", "createdAt", "updatedAt"]
+    },
+    "QuizRecord": {
+      "title": "QuizRecord",
+      "description": "Generated practice quiz or mock test and recorded score.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "documentId": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "mockTest": { "type": "boolean" },
+        "questions": { "type": "array" },
+        "score": { "type": "integer" },
+        "maxScore": { "type": "integer" },
+        "topicsToRevise": { "type": "array" },
+        "durationSeconds": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "topic", "difficulty", "mockTest", "questions", "score", "maxScore", "topicsToRevise", "durationSeconds", "completed", "createdAt", "updatedAt"]
+    },
+    "FlashcardItem": {
+      "title": "FlashcardItem",
+      "description": "Spaced-repetition SM-2 flashcard generated from study material.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "documentId": { "type": "string" },
+        "front": { "type": "string" },
+        "back": { "type": "string" },
+        "sourcePage": { "type": "integer" },
+        "ease": { "type": "number" },
+        "intervalDays": { "type": "integer" },
+        "repetitions": { "type": "integer" },
+        "dueAtMillis": { "type": "integer" },
+        "status": { "type": "string", "enum": ["new", "learning", "known", "needs_practice"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "front", "back", "ease", "intervalDays", "repetitions", "dueAtMillis", "status", "createdAt", "updatedAt"]
+    },
+    "StudyPlanRecord": {
+      "title": "StudyPlanRecord",
+      "description": "Editable study schedule built from topics and daily available time.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "documentId": { "type": "string" },
+        "title": { "type": "string" },
+        "dailyMinutes": { "type": "integer" },
+        "steps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "dailyMinutes", "steps", "createdAt", "updatedAt"]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "User rating or issue report on an answer without storing document text unless opted in.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "messageId": { "type": "string" },
+        "rating": { "type": "string", "enum": ["helpful", "not_helpful", "issue"] },
+        "issueCategory": { "type": "string" },
+        "note": { "type": "string" },
+        "includedAnswer": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "messageId", "rating", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile and appearance/privacy preferences."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/MentorDocument" },
+      "description": "User-owned documents in Citizen Help or Study mode."
+    },
+    "/users/{userId}/documents/{docId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/DocumentPage" },
+      "description": "Per-page extracted text and OCR confidence metadata."
+    },
+    "/users/{userId}/savedOutputs/{outputId}": {
+      "schema": { "$ref": "#/entities/SavedOutput" },
+      "description": "Explicitly saved AI explanations, translations, action cards, and notes."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "Recent user activity history."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/MentorReminder" },
+      "description": "Opt-in deadline reminders created by the user."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizRecord" },
+      "description": "Generated quizzes, mock tests, and completion results."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardItem" },
+      "description": "SM-2 scheduled flashcards."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlanRecord" },
+      "description": "Editable study plans."
+    },
+    "/users/{userId}/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackEntry" },
+      "description": "User answer quality feedback."
+    }
+  }
+}

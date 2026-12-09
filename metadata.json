@@ -1,0 +1,6 @@
+{
+  "name": "MENTOR",
+  "description": "Multilingual knowledge companion for plain-language document understanding, citation-verified Q&A, citizen action checklists, and guided study tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
